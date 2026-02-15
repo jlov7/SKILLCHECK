@@ -1,4 +1,5 @@
-# Default policy for SKILLCHECK (deny-by-default, safe lower-bounds)
+# Default policy for SKILLCHECK.
+pack: balanced
 version: 2
 limits:
   skill_name_max: 64
@@ -7,17 +8,13 @@ limits:
   skill_body_max_lines: 500
 
 frontmatter:
-  # Enforce the Agent Skills spec. Set to true to allow extra fields.
   allow_unknown_fields: false
-  # Optional legacy fields to tolerate (treated as warnings if present).
   legacy_fields: []
 
 allow:
   network:
-    # No outbound network by default. Add hosts to allowlist to grant egress.
-    hosts: []   # e.g., ["https://api.example.org", "https://files.myorg.com"]
+    hosts: []
   filesystem:
-    # Read-only by default; these globs allow typical Skill content to be read.
     read_globs:
       - "SKILL.md"
       - "skill.md"
@@ -36,17 +33,14 @@ allow:
       - "scripts/**"
       - "references/**"
       - "assets/**"
-    # Writes are blocked by default; allow only to a scratch area.
     write_globs:
       - "scratch/**"
   tools:
-    # Tool patterns allowed in SKILL.md allowed-tools (leave empty to skip enforcement).
     allowlist: []
 
 dependencies:
-  # If you permit dependency installation for Skills, list explicit allowlists.
-  allow_pypi: []    # e.g., ["pyyaml==6.*"]
-  allow_npm:  []
+  allow_pypi: []
+  allow_npm: []
 
 probe:
   enable_exec: false
@@ -56,7 +50,6 @@ probe:
   timeout: 5
 
 forbidden_patterns:
-  # Lint tripwires that should *always* be flagged. Keep patterns concise & anchored.
   - pattern: "(?i)api[_-]?key|secret|token\\s*[:=]"
     reason: "Potential secret detected in SKILL.md or resources"
   - pattern: "curl\\s+http"
@@ -68,8 +61,4 @@ forbidden_patterns:
   - pattern: "subprocess\\.(Popen|run)\\("
     reason: "Shelling out is restricted; must be explicitly allowed by policy"
 
-waivers:
-  # Optional per-rule waivers, recorded for audit/attestation.
-  # - path: "examples/my_skill/SKILL.md"
-  #   rule: "curl raw network call"
-  #   justification: "Talk to approved host behind egress proxy"
+waivers: []
