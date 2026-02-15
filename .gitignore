@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
+.DS_Store
 build/
 dist/
 *.egg-info/
@@ -14,4 +15,5 @@ dist/
 /htmlcov/
 *.log
 .skillcheck/
+.codex/
 .worktrees/
