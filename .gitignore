@@ -17,3 +17,5 @@ dist/
 .skillcheck/
 .codex/
 .worktrees/
+
+.specstory/
