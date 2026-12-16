@@ -66,7 +66,6 @@ Studio includes built-in onboarding, guided user journeys, in-app help mechanics
 
 Start here for role-based navigation:
 - [`docs/index.md`](docs/index.md)
-- [GitHub Pages (after first docs deploy)](https://jlov7.github.io/SKILLCHECK/)
 
 ---
 

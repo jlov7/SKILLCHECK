@@ -5,6 +5,9 @@ on:
     branches: ["master"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   audit:
     runs-on: ${{ matrix.os }}
@@ -74,8 +77,32 @@ jobs:
             ${{ env.SKILLCHECK_CI_ARTIFACTS }}/*.json
             ${{ env.SKILLCHECK_CI_ARTIFACTS }}/results.*
             ${{ env.SKILLCHECK_CI_ARTIFACTS }}/*.png
-      - name: Upload SARIF
-        uses: github/codeql-action/upload-sarif@v3
+      - name: Upload pull request SARIF
+        if: github.event_name == 'pull_request'
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: ${{ env.SKILLCHECK_CI_ARTIFACTS }}/results.sarif
+          category: skillcheck-${{ matrix.os }}
+
+  upload:
+    needs: audit
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Download the audited report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: skillcheck-artifacts-${{ matrix.os }}
+          path: reports
+      - name: Upload branch SARIF
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          sarif_file: reports/results.sarif
           category: skillcheck-${{ matrix.os }}
