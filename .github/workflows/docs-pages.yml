@@ -1,6 +1,10 @@
 name: Docs Pages
 
 on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - ".github/workflows/docs-pages.yml"
   push:
     branches: ["master"]
     paths:
@@ -10,15 +14,44 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the docs index and its local links
+        run: |
+          python3 - <<'PYTHON'
+          import re
+          from pathlib import Path
+
+          docs = Path("docs").resolve()
+          index = (docs / "index.md").read_text(encoding="utf-8")
+          links = re.findall(r"\]\(([^)]+)\)", index)
+          if not links:
+              raise SystemExit("No links found in docs/index.md")
+          for link in links:
+              if link.startswith(("https://", "http://", "#")):
+                  continue
+              target = (docs / link.split("#")[0]).resolve()
+              if not target.is_relative_to(docs) or not target.exists():
+                  raise SystemExit(f"Broken documentation link: {link}")
+          PYTHON
+
   deploy:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && github.event.repository.has_pages == true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
