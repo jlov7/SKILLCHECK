@@ -13,8 +13,8 @@
 ### Task 1: Add first-run onboarding output
 
 **Files:**
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/skillcheck/cli.py`
-- Test: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py`
+- Modify: `skillcheck/cli.py`
+- Test: `tests/test_cli.py`
 
 **Step 1: Write the failing test**
 ```python
@@ -49,8 +49,8 @@ Expected: PASS
 
 **Step 5: Commit**
 ```bash
-git add /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/skillcheck/cli.py \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py
+git add skillcheck/cli.py \
+  tests/test_cli.py
 
 git commit -m "feat: add first-run quickstart" -m "Improve onboarding when running without args" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -58,8 +58,8 @@ git commit -m "feat: add first-run quickstart" -m "Improve onboarding when runni
 ### Task 2: Add in-app help command
 
 **Files:**
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/skillcheck/cli.py`
-- Test: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py`
+- Modify: `skillcheck/cli.py`
+- Test: `tests/test_cli.py`
 
 **Step 1: Write the failing test**
 ```python
@@ -89,8 +89,8 @@ Expected: PASS
 
 **Step 5: Commit**
 ```bash
-git add /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/skillcheck/cli.py \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py
+git add skillcheck/cli.py \
+  tests/test_cli.py
 
 git commit -m "feat: add in-app help command" -m "Provide a compact help entrypoint" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -98,8 +98,8 @@ git commit -m "feat: add in-app help command" -m "Provide a compact help entrypo
 ### Task 3: Improve report empty-state messaging
 
 **Files:**
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/skillcheck/cli.py`
-- Test: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py`
+- Modify: `skillcheck/cli.py`
+- Test: `tests/test_cli.py`
 
 **Step 1: Write the failing test**
 ```python
@@ -128,8 +128,8 @@ Expected: PASS
 
 **Step 5: Commit**
 ```bash
-git add /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/skillcheck/cli.py \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py
+git add skillcheck/cli.py \
+  tests/test_cli.py
 
 git commit -m "feat: clarify report empty state" -m "Guide users when no artifacts are present" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -137,8 +137,8 @@ git commit -m "feat: clarify report empty state" -m "Guide users when no artifac
 ### Task 4: Add minimal help doc page
 
 **Files:**
-- Create: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/docs/help.md`
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/README.md`
+- Create: `docs/help.md`
+- Modify: `README.md`
 
 **Step 1: Write the failing test**
 ```python
@@ -161,8 +161,8 @@ Expected: PASS
 
 **Step 5: Commit**
 ```bash
-git add /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/docs/help.md \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/README.md
+git add docs/help.md \
+  README.md
 
 git commit -m "docs: add minimal help page" -m "Provide a docs entrypoint for onboarding" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -170,9 +170,9 @@ git commit -m "docs: add minimal help page" -m "Provide a docs entrypoint for on
 ### Task 5: Add build gate to dev tooling + CI
 
 **Files:**
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/pyproject.toml`
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/.github/workflows/skillcheck.yml`
-- Test: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py`
+- Modify: `pyproject.toml`
+- Modify: `.github/workflows/skillcheck.yml`
+- Test: `tests/test_cli.py`
 
 **Step 1: Write the failing test**
 ```python
@@ -198,9 +198,9 @@ Expected: PASS
 
 **Step 5: Commit**
 ```bash
-git add /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/pyproject.toml \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/.github/workflows/skillcheck.yml \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py
+git add pyproject.toml \
+  .github/workflows/skillcheck.yml \
+  tests/test_cli.py
 
 git commit -m "chore: add build gate" -m "Ensure packaging build runs in CI" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -208,7 +208,7 @@ git commit -m "chore: add build gate" -m "Ensure packaging build runs in CI" -m 
 ### Task 6: Update README with local setup/run/test/deploy/env var notes
 
 **Files:**
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/README.md`
+- Modify: `README.md`
 
 **Step 1: Write the failing test**
 ```python
@@ -233,8 +233,8 @@ Expected: PASS
 
 **Step 5: Commit**
 ```bash
-git add /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/README.md \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/tests/test_cli.py
+git add README.md \
+  tests/test_cli.py
 
 git commit -m "docs: expand README for v1" -m "Add setup/run/test/deploy/env var notes" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -242,8 +242,8 @@ git commit -m "docs: expand README for v1" -m "Add setup/run/test/deploy/env var
 ### Task 7: Final verification and release report
 
 **Files:**
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/PLANS.md`
-- Modify: `/Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/RELEASE_CHECKLIST.md`
+- Modify: `PLANS.md`
+- Modify: `RELEASE_CHECKLIST.md`
 
 **Step 1: Run verification gates**
 Run:
@@ -258,8 +258,8 @@ Mark milestones and checklist items complete.
 
 **Step 3: Commit**
 ```bash
-git add /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/PLANS.md \
-  /Users/jasonlovell/AI/Work Prototypes/SKILLCHECK/.worktrees/release-ready-v1/RELEASE_CHECKLIST.md
+git add PLANS.md \
+  RELEASE_CHECKLIST.md
 
 git commit -m "chore: finalize v1 release readiness" -m "Record completion status and verification" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
