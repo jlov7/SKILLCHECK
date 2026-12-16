@@ -8,6 +8,8 @@ on:
 jobs:
   audit:
     runs-on: ${{ matrix.os }}
+    env:
+      SKILLCHECK_CI_ARTIFACTS: skillcheck-artifacts
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
@@ -30,33 +32,50 @@ jobs:
       - name: Build package
         run: python -m build
       - name: Lint safe sample
-        run: python -m skillcheck.cli lint examples/brand-voice-editor --output-dir .skillcheck --policy-pack balanced --policy-version 2
+        run: python -m skillcheck.cli lint examples/brand-voice-editor --output-dir "$SKILLCHECK_CI_ARTIFACTS" --policy-pack balanced --policy-version 2
       - name: Probe safe sample
         run: |
-          SKILLCHECK_PROBE_EXEC=1 python -m skillcheck.cli probe examples/brand-voice-editor --output-dir .skillcheck --exec --policy-pack balanced --policy-version 2
+          SKILLCHECK_PROBE_EXEC=1 python -m skillcheck.cli probe examples/brand-voice-editor --output-dir "$SKILLCHECK_CI_ARTIFACTS" --exec --policy-pack balanced --policy-version 2
+      - name: Check release gate with safe sample
+        run: python -m skillcheck.cli report . --artifacts "$SKILLCHECK_CI_ARTIFACTS" --summary --release-gate standard
       - name: Lint risky sample (expected failure)
         run: |
-          if python -m skillcheck.cli lint examples/risky-net-egress --output-dir .skillcheck; then
-            echo "Expected lint command to fail for risky skill" >&2
+          status=0
+          python -m skillcheck.cli lint examples/risky-net-egress --output-dir "$SKILLCHECK_CI_ARTIFACTS" || status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "Expected lint to reject the risky sample (exit 1), got $status" >&2
             exit 1
           fi
+          test -s "$SKILLCHECK_CI_ARTIFACTS/risky-net-egress.lint.json"
       - name: Probe risky sample (expected failure)
         run: |
-          if SKILLCHECK_PROBE_EXEC=1 python -m skillcheck.cli probe examples/risky-net-egress --output-dir .skillcheck --exec; then
-            echo "Expected probe command to fail for risky skill" >&2
+          status=0
+          SKILLCHECK_PROBE_EXEC=1 python -m skillcheck.cli probe examples/risky-net-egress --output-dir "$SKILLCHECK_CI_ARTIFACTS" --exec || status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "Expected probe to reject the risky sample (exit 1), got $status" >&2
             exit 1
           fi
-      - name: Aggregate report
-        run: python -m skillcheck.cli report . --artifacts .skillcheck --summary --sarif --release-gate standard
-      - name: Upload SARIF
-        uses: github/codeql-action/upload-sarif@v3
-        with:
-          sarif_file: .skillcheck/results.sarif
+          test -s "$SKILLCHECK_CI_ARTIFACTS/risky-net-egress.probe.json"
+      - name: Aggregate report with risky sample (expected gate rejection)
+        run: |
+          status=0
+          python -m skillcheck.cli report . --artifacts "$SKILLCHECK_CI_ARTIFACTS" --summary --sarif --release-gate standard || status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "Expected the release gate to reject the risky sample (exit 1), got $status" >&2
+            exit 1
+          fi
+          test -s "$SKILLCHECK_CI_ARTIFACTS/results.sarif"
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: skillcheck-artifacts
+          name: skillcheck-artifacts-${{ matrix.os }}
+          if-no-files-found: error
           path: |
-            .skillcheck/*.json
-            .skillcheck/results.*
-            .skillcheck/*.png
+            ${{ env.SKILLCHECK_CI_ARTIFACTS }}/*.json
+            ${{ env.SKILLCHECK_CI_ARTIFACTS }}/results.*
+            ${{ env.SKILLCHECK_CI_ARTIFACTS }}/*.png
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ env.SKILLCHECK_CI_ARTIFACTS }}/results.sarif
+          category: skillcheck-${{ matrix.os }}

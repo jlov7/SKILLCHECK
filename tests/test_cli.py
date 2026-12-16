@@ -2,6 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from rich.text import Text
 from typer.testing import CliRunner
 
 from skillcheck.cli import app
@@ -276,7 +277,7 @@ def test_cli_studio_requires_ui_dependency(monkeypatch) -> None:
     monkeypatch.setattr(cli_module, "_streamlit_available", lambda: False)
     result = runner.invoke(app, ["studio"])
     assert result.exit_code == 2
-    assert "pip install -e '.[ui]'" in result.output
+    assert "pip install -e '.[ui]'" in Text.from_ansi(result.output).plain
 
 
 def test_cli_fix_apply_updates_skill(tmp_path: Path) -> None:
@@ -315,7 +316,7 @@ def test_cli_fix_rejects_pr_without_push(tmp_path: Path) -> None:
         ],
     )
     assert result.exit_code == 2
-    assert "requires --push" in result.output
+    assert "requires --push" in Text.from_ansi(result.output).plain
 
 
 def test_cli_fix_rejects_push_without_commit(tmp_path: Path) -> None:
@@ -334,7 +335,7 @@ def test_cli_fix_rejects_push_without_commit(tmp_path: Path) -> None:
         ],
     )
     assert result.exit_code == 2
-    assert "requires --commit" in result.output
+    assert "requires --commit" in Text.from_ansi(result.output).plain
 
 
 def test_cli_fix_commit_creates_commit(tmp_path: Path) -> None:
