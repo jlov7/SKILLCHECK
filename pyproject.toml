@@ -54,7 +54,8 @@ ui = [
 dev = [
   "build>=1.2.0",
   "pytest>=7.4",
-  "ruff>=0.4.0",
+  # Ruff 0.16 expanded the default lint rules. Keep the existing lint baseline.
+  "ruff==0.15.22",
   "mypy>=1.8.0",
   "types-PyYAML>=6.0.12"
 ]
